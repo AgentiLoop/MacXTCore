@@ -420,7 +420,9 @@ final class GuestView: MTKView {
         if departure == nil, let picture = guestPicture?() { departure = (guestPointer, picture) }
         let check = DispatchWorkItem { [weak self] in self?.checkPointer() }
         arrival = check
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: check)
+        // A continuous drawing can keep the published picture back for one guest second.
+        // Leave time for that picture and the queued motion before diagnosing lost input.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.3, execute: check)
     }
 
     private func checkPointer() {
