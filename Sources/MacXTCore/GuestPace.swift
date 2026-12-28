@@ -41,6 +41,8 @@ struct GuestPace {
     private(set) var due = 0.0
     private var gained = 0.0
     private var wasExact = false
+    /// Mouse clicks are timed by the guest, including work done while an icon is pressed.
+    private var clickUntil = 0.0
     /// What may still pass before the thread sleeps again, after a call.
     private var answering = 0.0
     /// A frame came: the guest sees to it until it rests.
@@ -52,6 +54,7 @@ struct GuestPace {
 
     /// The guest went on by `guest` seconds, `rest` of them idle, from `start` to `now`.
     mutating func passed(_ guest: Double, rest: Double, from start: Double, to now: Double, _ way: Way) {
+        let way: Way = start < clickUntil ? .exact : way
         sincePicture += guest
         moving = max(0, moving - guest)
         answering = max(0, answering - guest)
@@ -83,6 +86,9 @@ struct GuestPace {
 
     /// The user did something, or something else was asked for.
     mutating func called() { if !wasExact { answering = Self.answer } }
+
+    /// Keep a slow double-click's interval in host time, even while the guest is busy.
+    mutating func clicked(at now: Double) { clickUntil = now + 1.0 }
 
     /// A frame came in from the network.
     mutating func frameArrived() { if !wasExact { (receiving, received) = (true, 0) } }
