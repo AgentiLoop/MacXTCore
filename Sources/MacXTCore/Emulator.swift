@@ -300,7 +300,9 @@ final class Emulator: @unchecked Sendable {
         case let .key(code, modifiers, down): machine.key(code, modifiers: modifiers, down: down)
         case let .move(dx, dy): machine.mouseMove(dx: dx, dy: dy)
         case let .moveAlone(dx, dy): machine.mouseMoveAlone(dx: dx, dy: dy)
-        case let .button(left, down): machine.mouseButton(left: left, down: down)
+        case let .button(left, down):
+            pace.clicked(at: Self.hostTime)
+            machine.mouseButton(left: left, down: down)
         case .powerKey: machine.pressPowerKey()
         }
     }
