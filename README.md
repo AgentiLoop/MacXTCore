@@ -1,19 +1,31 @@
 # MacXTCore
 
+## License and attribution
+
+**MacXT is based on Previous NeXT Emulator.** This package is part of the
+MacXT project and is distributed under **GPL-2.0-or-later**; see [LICENSE](LICENSE).
+Previous is by Andreas Grabher, Simon Schubiger, Gilles Fétis and its contributors.
+See [Previous](https://previous.nextcommunity.net/) and its
+[source](https://sourceforge.net/projects/previous/).
+
+The separate M68K package retains its existing MIT license and is not relicensed.
+Existing third-party copyright and license notices remain applicable.
+No NeXT ROM or operating-system license is granted by this project.
+
 The app-facing Swift package used by MacXT: the emulation worker, session setup,
 window and input handling, windowless runner, networking adapters, and disk tools.
 The emulated machine is supplied by MacXTMachine.
 
 ## Repository and access
 
-This repository is **private**. Keep it private until its owner explicitly authorizes
-publication. Consumers need GitHub credentials with access to AgentiLoop/MacXTCore.
+This repository is public. No private-repository credentials are required to
+resolve MacXTCore or its dependencies.
 
 Extracted from MacXT commit `d258b040c240dd8a0ecf9d75b84e1788cea31724`, directory
 `Packages/MacXTCore`. Source and existing tests were copied unchanged. The package
 manifest replaces the two local processor paths with pinned GitHub revisions.
-The original MacXT `LICENSE` is retained unchanged; extraction is not relicensing
-and does not establish independent or clean-room origin.
+The original extraction retained the then-current MacXT license. The project
+is now GPL-2.0-or-later; extraction does not establish independent or clean-room origin.
 
 ## Build and test
 

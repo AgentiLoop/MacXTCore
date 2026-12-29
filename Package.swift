@@ -9,15 +9,15 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [.library(name: "MacXTCore", targets: ["MacXTCore"])],
     dependencies: [
-        .package(url: "https://github.com/AgentiLoop/MacXTMachine.git", revision: "107295f2c44a6b1178b8b0fa62c093f9c0a3d1bf"),
-        .package(url: "https://github.com/AgentiLoop/MacXTHost.git", revision: "f95149a862475b8bea1664fb6bafc3e6b42b4b70"),
-        .package(url: "https://github.com/AgentiLoop/MacXTBoard.git", revision: "59c40f8f0afc6351bdfc952bdaced6a3d50676a9"),
-        .package(url: "https://github.com/AgentiLoop/MacXTChips.git", revision: "fbeb829d8a9b5fd1697080293f1785f07a25deb6"),
-        .package(url: "https://github.com/AgentiLoop/MacXTDimension.git", revision: "e0daefe8b0233c008cc1e6a58e92da1d2f557a57"),
-        .package(url: "https://github.com/AgentiLoop/MacXTServices.git", revision: "6405dbf455c804f48f4340b57441d7aab8512552"),
-        .package(url: "https://github.com/AgentiLoop/MacXTPlus.git", revision: "ad0de8eaf0ae44659d1802f0acf93f836f827cdd"),
+        .package(url: "https://github.com/AgentiLoop/MacXTMachine.git", revision: "46b211f808987ed53569350b4b88bb133884212d"),
+        .package(url: "https://github.com/AgentiLoop/MacXTHost.git", revision: "aee4784fbf0fb442227c51620e9cae426d3909d9"),
+        .package(url: "https://github.com/AgentiLoop/MacXTBoard.git", revision: "4455442c63a04528eebebd800ecf2ae0af9b6e2f"),
+        .package(url: "https://github.com/AgentiLoop/MacXTChips.git", revision: "9f67dbe979aed545b72bc3b1c4bc6112a1505b03"),
+        .package(url: "https://github.com/AgentiLoop/MacXTDimension.git", revision: "89126cc910b5f6627b3ba047b397c9381b7a3200"),
+        .package(url: "https://github.com/AgentiLoop/MacXTServices.git", revision: "84dbea3a2dbaadf346681e57d17a87d6ae1e4260"),
+        .package(url: "https://github.com/AgentiLoop/MacXTPlus.git", revision: "2c072d6b9e180c68f7149f4d961e13e42e4f88b8"),
         .package(url: "https://github.com/AgentiLoop/M68K.git", revision: "813e75bc7c7df76521a80451bf67f19895c31144"),
-        .package(url: "https://github.com/AgentiLoop/i860Xp.git", revision: "788b6b523899f8cb688be2bc9571f98e1dad8a4f")
+        .package(url: "https://github.com/AgentiLoop/i860Xp.git", revision: "bde1bb4319ad6b7426797573cda5495eb2b86a9f")
     ],
     targets: [
         .target(name: "MacXTCore", dependencies: [
